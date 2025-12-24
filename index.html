@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- CRUCIAL FOR IPHONE -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Taskmaster-style Visual</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("background2.png");
+    background-repeat: repeat;
+    background-position: top center;
+    background-size: 700px auto;
+    font-family: "Courier New", monospace;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.taskmaster-wrapper {
+    width: 90%;
+    max-width: 1100px;
+    height: 60vh;
+    max-height: 700px;
+    margin: 20px auto 0;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    border-radius: 12px;
+}
+
+/* HERO IMAGE */
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== LETTER ===== */
+.taskmaster-letter {
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    margin: -120px auto 40px;
+    padding: 32px 24px;
+
+    background: url("home-letter.png") center/cover no-repeat;
+    z-index: 2;
+    text-align: center;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    border-radius: 8px;
+}
+
+/* Wax seal */
+.wax-seal {
+    width: 120px;
+    height: 80px;
+    background: url("seal.png") center/cover no-repeat;
+    margin: 0 auto 16px;
+    mix-blend-mode: multiply;
+}
+
+/* Text */
+.letter-content {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* INPUT ROW */
+.input-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* INPUT */
+.letter-input {
+    width: 100%;
+    max-width: 260px;
+    padding: 10px 14px;
+    font-size: 15px;
+    text-align: center;
+
+    border: 2px solid #6b4b2a;
+    border-radius: 6px;
+    background: rgba(255, 248, 235, 0.95);
+    color: #2c1a0f;
+}
+
+.letter-input:focus {
+    outline: none;
+    border-color: #8b2e2e;
+}
+
+/* BUTTON */
+.verify-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    background: #8b2e2e;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #5c1e1e;
+}
+
+.verify-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #5c1e1e;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 420px;
+    background: url("home-letter.png") center/cover no-repeat;
+    padding: 40px 28px;
+    text-align: center;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-radius: 8px;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.modal-content a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #8b2e2e;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 5px 0 #5c1e1e;
+}
+
+/* ===== MOBILE TWEAKS ===== */
+@media (max-width: 600px) {
+
+    .taskmaster-wrapper {
+        height: 50vh;
+    }
+
+    .taskmaster-letter {
+        margin-top: -90px;
+        padding: 26px 20px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .letter-input,
+    .verify-btn {
+        width: 100%;
+        max-width: none;
+    }
+
+    .letter-content {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="taskmaster-wrapper">
+    <div class="hero-photo">
+        <img src="parents.png" alt="Presenters">
+    </div>
+</div>
+
+<div class="taskmaster-letter">
+    <div class="wax-seal"></div>
+
+    <div class="letter-content">
+        Tem berço e tira o sono. <br>
+        Tem regras e muda tudo. <br>
+        Chega sem ensaios, sem guião e sem pausas,<br>
+        e mesmo assim… é a melhor coisa do mundo.
+    </div>
+
+    <div class="input-row">
+        <input
+            type="text"
+            id="answerInput"
+            class="letter-input"
+            placeholder="Escrevam a vossa resposta..."
+        >
+
+        <button class="verify-btn" id="verifyBtn">
+            Verificar
+        </button>
+    </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <h2>🎄 Yeah! Feliz Natal</h2>
+        <p>A vossa prenda chegou.</p>
+        <a href="https://drive.google.com/file/d/1DXWjgExsPGl4P0s-fdNBKEyW5DCOiuio/view?usp=share_link" download>📘 Download</a>
+    </div>
+</div>
+
+<!-- ERROR MODAL -->
+<div class="modal" id="errorModal">
+    <div class="modal-content">
+        <h2>ohhhhhhhh</h2>
+        <p>Ainda não… pensem melhor 😏</p>
+    </div>
+</div>
+
+<script>
+$(function () {
+
+    const CORRECT_ANSWER = "Miguel";
+
+    $("#verifyBtn").on("click", function () {
+        const userAnswer = $("#answerInput").val().trim().toLowerCase();
+        if (!userAnswer) return;
+
+        if (userAnswer === CORRECT_ANSWER.toLowerCase()) {
+            $("#successModal").addClass("show");
+        } else {
+            $("#errorModal").addClass("show");
+        }
+    });
+
+    $(".modal").on("click", function (e) {
+        if (e.target === this) {
+            $(this).removeClass("show");
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
